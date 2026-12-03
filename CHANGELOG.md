@@ -1,3 +1,10 @@
+# [1.49.0](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.48.4...v1.49.0) (2026-12-03)
+
+
+### Features
+
+* migrate deployment from GitHub Pages to Vercel and update related configurations ([f725edf](https://github.com/Ali-Sdg90/ali-sdg90.github.io/commit/f725edf732764b239b76b0f723702632ede84e35))
+
 ## [1.48.4](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.48.3...v1.48.4) (2026-11-21)
 
 
