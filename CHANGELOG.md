@@ -1,3 +1,10 @@
+## [1.49.1](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.49.0...v1.49.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* update project URLs to correct addresses ([c7ddbe2](https://github.com/Ali-Sdg90/ali-sdg90.github.io/commit/c7ddbe2524d778b7acbbf9c06a08d70dabe47e36))
+
 # [1.49.0](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.48.4...v1.49.0) (2026-12-03)
 
 
