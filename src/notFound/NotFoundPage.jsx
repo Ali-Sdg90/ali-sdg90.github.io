@@ -7,12 +7,13 @@ import { contactItems } from "../data/portfolio/profileLinks";
 
 const baseUrl = import.meta.env.BASE_URL;
 const notFoundUrl = `${baseUrl}not-found`;
+const portfolioUrl = "https://ali-sdg.is-a.dev/";
 const githubUrl = contactItems.find((item) => item.id === "github").href;
 const destinations = [
     {
         id: "portfolio",
         label: "Ali's Portfolio",
-        href: baseUrl,
+        href: portfolioUrl,
         icon: HiOutlineHome,
     },
     {

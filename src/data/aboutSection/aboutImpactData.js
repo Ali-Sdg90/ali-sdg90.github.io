@@ -149,7 +149,7 @@ export const aboutImpactData = {
             {
                 label: "GitHub Repository",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI",
+                url: "https://github.com/Fabrexa/Fabrexa-AI",
             },
             {
                 label: "GitHub Repository",
@@ -243,7 +243,7 @@ export const aboutImpactData = {
             {
                 label: "Project Website",
                 text: "Health Data Relay",
-                url: "https://ali-sdg.is-a.dev/health-data-relay/",
+                url: "https://ali-sdg90.github.io/health-data-relay/",
             },
             {
                 label: "GitHub Repository",

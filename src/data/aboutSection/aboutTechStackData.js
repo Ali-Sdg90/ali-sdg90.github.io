@@ -443,7 +443,7 @@ export const aboutTechStackData = {
             {
                 label: "GitHub Repository",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI",
+                url: "https://github.com/Fabrexa/Fabrexa-AI",
             },
             {
                 label: "GitHub Repository",
@@ -629,7 +629,7 @@ export const aboutTechStackData = {
             {
                 label: "Reference Guide",
                 text: "Chart.js Design Team Guide",
-                url: "https://ali-sdg.is-a.dev/Learning-Chart.js-/ChartJS.one",
+                url: "https://ali-sdg90.github.io/Learning-Chart.js-/ChartJS.one",
             },
         ],
     },
@@ -692,7 +692,7 @@ export const aboutTechStackData = {
             {
                 label: "GitHub Repository",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI",
+                url: "https://github.com/Fabrexa/Fabrexa-AI",
             },
         ],
     },

@@ -40,7 +40,7 @@ describe("static portfolio detail pages", () => {
             expect(page.canonicalUrl).toBe(
                 `${STATIC_DETAIL_ORIGIN}/${page.routePath}`,
             );
-            expect(page.portfolioPath).toBe("/");
+            expect(page.portfolioPath).toBe("https://ali-sdg.is-a.dev/");
             expect(page.interactivePath).toBe(`/#${page.id}`);
         }
     });
@@ -71,7 +71,7 @@ describe("static portfolio detail pages", () => {
         expect(healthDataRelay.interactivePath).toBe(
             "/nested-base/#health-data-relay",
         );
-        expect(healthDataRelay.portfolioPath).toBe("/nested-base/");
+        expect(healthDataRelay.portfolioPath).toBe("https://ali-sdg.is-a.dev/");
         expect(healthDataRelay.canonicalUrl).toBe(
             "https://ali-sdg.is-a.dev/projects/health-data-relay/",
         );
@@ -140,7 +140,7 @@ describe("static portfolio detail pages", () => {
 
         expect(html).toContain("<main>");
         expect(html).toContain("<h1>Health Data Relay</h1>");
-        expect(html).toContain('href="/"');
+        expect(html).toContain('href="https://ali-sdg.is-a.dev/"');
         expect(html).not.toContain('href="/#health-data-relay"');
         expect(html).toContain('dir="rtl" lang="fa"');
         expect(html).toContain("Health Data Relay started from a very simple");
@@ -162,6 +162,9 @@ describe("static portfolio detail pages", () => {
             html.match(/class="static-detail-portfolio-button/g),
         ).toHaveLength(2);
         expect(html.match(/Go to Ali&#x27;s portfolio/g)).toHaveLength(2);
+        expect(
+            html.match(/href="https:\/\/ali-sdg\.is-a\.dev\/"/g),
+        ).toHaveLength(2);
         expect(
             html.match(
                 /<span aria-hidden="true">←<\/span><span>Go to Ali&#x27;s portfolio<\/span>/g,

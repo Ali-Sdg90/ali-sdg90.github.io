@@ -1,6 +1,6 @@
 import howItWasBuiltData from "../data/howItWasBuilt/howItWasBuiltData";
 
-const portfolioHref = import.meta.env.BASE_URL;
+const portfolioHref = "https://ali-sdg.is-a.dev/";
 
 const formatCount = (count) => String(count).padStart(2, "0");
 

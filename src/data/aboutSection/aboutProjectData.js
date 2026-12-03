@@ -110,7 +110,7 @@ export const aboutProjectData = {
         links: [
             {
                 label: "App Website",
-                url: "https://ali-sdg.is-a.dev/health-data-relay/",
+                url: "https://ali-sdg90.github.io/health-data-relay/",
             },
             {
                 label: "GitHub Repo",
@@ -157,7 +157,7 @@ export const aboutProjectData = {
             {
                 label: "Privacy Policy",
                 text: "Health Data Relay",
-                url: "https://ali-sdg.is-a.dev/health-data-relay/privacy/",
+                url: "https://ali-sdg90.github.io/health-data-relay/privacy/",
             },
             {
                 label: "Changelog",
@@ -288,11 +288,11 @@ export const aboutProjectData = {
         links: [
             {
                 label: "Live Website",
-                url: "https://ali-sdg.is-a.dev/Fabrexa-AI/",
+                url: "https://fabrexa.github.io/Fabrexa-AI/",
             },
             {
                 label: "GitHub Repo",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI",
+                url: "https://github.com/Fabrexa/Fabrexa-AI",
             },
         ],
         features: [
@@ -315,17 +315,17 @@ export const aboutProjectData = {
             {
                 label: "Project Guide",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI/blob/main/docs/PROJECT_GUIDE.md",
+                url: "https://github.com/Fabrexa/Fabrexa-AI/blob/main/docs/PROJECT_GUIDE.md",
             },
             {
                 label: "Troubleshooting Guide",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI/blob/main/docs/TROUBLESHOOTING.md",
+                url: "https://github.com/Fabrexa/Fabrexa-AI/blob/main/docs/TROUBLESHOOTING.md",
             },
             {
                 label: "Contributing Guide",
                 text: "Fabrexa AI",
-                url: "https://github.com/Ali-Sdg90/Fabrexa-AI/blob/main/CONTRIBUTING.md",
+                url: "https://github.com/Fabrexa/Fabrexa-AI/blob/main/CONTRIBUTING.md",
             },
             {
                 label: "Telegram Bot",

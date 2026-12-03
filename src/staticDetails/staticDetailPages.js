@@ -144,7 +144,7 @@ export const getStaticDetailPages = ({
                     canonicalUrl,
                     routePath,
                     pagePath,
-                    portfolioPath: normalizedBasePath,
+                    portfolioPath: `${STATIC_DETAIL_ORIGIN}/`,
                     interactivePath: `${normalizedBasePath}#${itemId}`,
                     sectionId: section.id,
                     sectionLabel: section.label,

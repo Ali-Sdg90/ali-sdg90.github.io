@@ -7,7 +7,7 @@ import { aboutData } from "../data/portfolio/aboutData";
 import { contactItems, socialItems } from "../data/portfolio/profileLinks";
 import { trackUmamiEvent } from "../utils/analytics";
 
-const portfolioHref = import.meta.env.BASE_URL;
+const portfolioHref = "https://ali-sdg.is-a.dev/";
 const visibleProfileIds = [
     "github",
     "linkedin",
