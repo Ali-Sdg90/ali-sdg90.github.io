@@ -28,4 +28,4 @@ Shrinking the desktop shelf technically worked, but it was uncomfortable to use 
 
 Desktop and mobile rendering were separated, expensive visual effects were reduced where appropriate, and image delivery was optimized. During the documented optimization pass, the Lighthouse performance score improved from 76 to 98 on desktop and from 53 to 85 on mobile. Keyboard support and reduced-motion behavior were also added to the build journal and key interactions.
 
-The completed project also includes a guided first-visit introduction, a custom page-peel entry into the build story, shareable navigation, a personal links page, and an animated 404 page. GitHub Actions, semantic-release, and GitHub Pages handle validation, releases, previews, and deployment.
+The completed project also includes a guided first-visit introduction, a custom page-peel entry into the build story, shareable navigation, a personal links page, and an animated 404 page. GitHub Actions, semantic-release, and Vercel handle validation, releases, previews, and release-gated deployment.

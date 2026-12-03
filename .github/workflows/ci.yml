@@ -10,24 +10,20 @@ on:
       - opened
       - synchronize
       - reopened
-      - closed
     branches:
       - main
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
     name: 🏗️ Validate & Build Vite App
     runs-on: ubuntu-latest
-    if: github.event.action != 'closed'
 
     steps:
       - name: Checkout
@@ -66,7 +62,6 @@ jobs:
     name: 🧪 Playwright E2E Tests
     runs-on: ubuntu-latest
     needs: build
-    if: github.event.action != 'closed'
 
     steps:
       - name: Checkout
@@ -103,128 +98,22 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  preview:
-    name: 👀 Deploy PR Preview
-    runs-on: ubuntu-latest
-    needs:
-      - build
-      - e2e
-    if: >
-      github.event_name == 'pull_request' &&
-      github.event.action != 'closed' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build PR preview
-        run: npm run build
-        env:
-          VITE_BASE: /pr-preview/pr-${{ github.event.number }}/
-
-      - name: Deploy PR preview to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist
-          publish_branch: gh-pages
-          destination_dir: pr-preview/pr-${{ github.event.number }}
-          keep_files: true
-          user_name: github-actions[bot]
-          user_email: github-actions[bot]@users.noreply.github.com
-
-      - name: Comment PR preview link
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const previewUrl = `https://${context.repo.owner}.github.io/pr-preview/pr-${context.issue.number}/`;
-            const marker = "<!-- pr-preview-link -->";
-
-            const body = `${marker}
-            🚀 PR Preview is live:
-
-            ${previewUrl}`;
-
-            const comments = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-
-            const existing = comments.data.find((comment) =>
-              comment.body.includes(marker)
-            );
-
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-  cleanup-preview:
-    name: 🧹 Cleanup PR Preview
-    runs-on: ubuntu-latest
-    if: >
-      github.event_name == 'pull_request' &&
-      github.event.action == 'closed' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-
-    steps:
-      - name: Checkout gh-pages
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-
-      - name: Remove PR preview folder
-        run: |
-          rm -rf pr-preview/pr-${{ github.event.number }}
-
-      - name: Commit cleanup
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          if git diff --quiet; then
-            echo "No preview folder to clean."
-            exit 0
-          fi
-
-          git add .
-          git commit -m "chore: remove preview for PR #${{ github.event.number }}"
-          git push
-
   release:
     name: 🚀 Version & Release
     runs-on: ubuntu-latest
     needs:
       - build
       - e2e
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
 
     outputs:
-      released: ${{ steps.get_release.outputs.released }}
-      tag: ${{ steps.get_release.outputs.tag }}
+      released: ${{ steps.semantic.outputs.new_release_published }}
+      tag: ${{ steps.semantic.outputs.new_release_git_tag }}
 
     steps:
       - name: Checkout full history
@@ -244,8 +133,10 @@ jobs:
         run: npm ci
 
       - name: Semantic Release
-        uses: cycjimmy/semantic-release-action@v4
+        id: semantic
+        uses: cycjimmy/semantic-release-action@v8.1.4
         with:
+          semantic_version: 25.0.9
           extra_plugins: |
             @semantic-release/changelog
             @semantic-release/git
@@ -253,41 +144,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Detect released tag
-        id: get_release
-        run: |
-          git fetch --tags || true
-          TAG="$(git tag --points-at HEAD | head -n 1 | tr -d '\r\n')"
-
-          if [ -n "$TAG" ]; then
-            echo "released=true" >> $GITHUB_OUTPUT
-            echo "tag=$TAG" >> $GITHUB_OUTPUT
-          else
-            echo "released=false" >> $GITHUB_OUTPUT
-            echo "tag=" >> $GITHUB_OUTPUT
-          fi
-
   deploy:
-    name: 🚀 Deploy to GitHub Pages
+    name: ▲ Deploy Release to Vercel
     runs-on: ubuntu-latest
-    needs:
-      - build
-      - release
+    needs: release
     if: needs.release.outputs.released == 'true'
 
-    steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: vite-build
-          path: dist
+    permissions:
+      contents: read
+      deployments: write
 
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+    environment:
+      name: Production
+      url: https://ali-sdg.is-a.dev
+
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Checkout released version
+        uses: actions/checkout@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist
-          publish_branch: gh-pages
-          keep_files: true
-          user_name: github-actions[bot]
-          user_email: github-actions[bot]@users.noreply.github.com
+          ref: ${{ needs.release.outputs.tag }}
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@68.2.0
+
+      - name: Build and deploy released version
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          DEPLOYMENT_URL="$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")"
+          echo "Production deployment: $DEPLOYMENT_URL" >> "$GITHUB_STEP_SUMMARY"

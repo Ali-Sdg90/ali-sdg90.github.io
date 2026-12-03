@@ -92,7 +92,7 @@ Beyond the visual experience, this portfolio includes a few engineering details 
 - **Shareable Deep Links:** URL-based navigation for opening specific portfolio cards, sections, and the build story directly.
 - **Accessible Interaction Patterns:** Semantic controls, keyboard interaction, focus management, accessible dialogs, inert background states, and reduced-motion support.
 - **Machine-Readable Content:** Semantic HTML, structured metadata, robots directives, a sitemap, and supplementary `llms.txt` and Markdown resources.
-- **Automated Delivery & Analytics:** GitHub Actions CI/CD, isolated pull-request previews, semantic releases, GitHub Pages deployment, and production-only Umami tracking.
+- **Automated Delivery & Analytics:** GitHub Actions CI/CD, isolated Vercel pull-request previews, semantic releases, release-gated Vercel deployment, and production-only Umami tracking.
 
 ## Beyond the main page
 
@@ -133,7 +133,7 @@ The tools matter, but I see them as choices that help bring the idea to life.
 | Image processing   | Sharp                               | Optimized WebP generation and cached image processing                                  |
 | Code quality       | ESLint, Prettier, Husky, Commitlint | Code consistency and commit checks                                                     |
 | Release automation | semantic-release                    | Versions, changelogs, tags, and releases                                               |
-| Delivery           | GitHub Actions + GitHub Pages       | Automated builds, pull-request previews, and deployment                                |
+| Delivery           | GitHub Actions + Vercel             | Automated builds, pull-request previews, and release-gated deployment                  |
 | Analytics          | Umami                               | Measuring useful interactions in production                                            |
 
 ## Quality and delivery
@@ -142,7 +142,7 @@ I wanted this to be something I could keep improving, not just something that lo
 
 That has meant revisiting performance, deferring heavier content when appropriate, keeping image sizes under control, checking interactions across screen sizes, and paying attention to accessibility and motion preferences.
 
-The repository uses automated tooling for formatting, linting, image processing, client and SSR builds, prerendering, and releases. Pull requests from branches in this repository can receive isolated GitHub Pages previews. Changes merged into `main` go through the release and deployment workflow, with semantic-release creating a new version when the commits call for one.
+The repository uses automated tooling for formatting, linting, image processing, client and SSR builds, prerendering, and releases. Vercel provides isolated previews for pull requests. Changes merged into `main` go through the validation and release workflow, and Vercel deploys to production only when semantic-release creates a new version.
 
 ## Project documentation
 

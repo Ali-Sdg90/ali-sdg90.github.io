@@ -59,23 +59,23 @@ describe("static portfolio detail pages", () => {
         });
     });
 
-    test("keeps PR-preview navigation under the configured base path", () => {
+    test("keeps navigation under an explicitly configured base path", () => {
         const pages = getStaticDetailPages({
-            basePath: "/pr-preview/pr-42/",
+            basePath: "/nested-base/",
         });
         const healthDataRelay = getPage(pages, "health-data-relay");
 
         expect(healthDataRelay.pagePath).toBe(
-            "/pr-preview/pr-42/projects/health-data-relay/",
+            "/nested-base/projects/health-data-relay/",
         );
         expect(healthDataRelay.interactivePath).toBe(
-            "/pr-preview/pr-42/#health-data-relay",
+            "/nested-base/#health-data-relay",
         );
-        expect(healthDataRelay.portfolioPath).toBe("/pr-preview/pr-42/");
+        expect(healthDataRelay.portfolioPath).toBe("/nested-base/");
         expect(healthDataRelay.canonicalUrl).toBe(
             "https://ali-sdg.is-a.dev/projects/health-data-relay/",
         );
-        expect(healthDataRelay.socialImage.src).not.toContain("pr-preview");
+        expect(healthDataRelay.socialImage.src).not.toContain("nested-base");
     });
 
     test("uses the generated detail paths as progressive-enhancement card links", () => {
@@ -91,9 +91,9 @@ describe("static portfolio detail pages", () => {
             getStaticDetailPagePath(
                 "projects",
                 "health-data-relay",
-                "/pr-preview/pr-42/",
+                "/nested-base/",
             ),
-        ).toBe("/pr-preview/pr-42/projects/health-data-relay/");
+        ).toBe("/nested-base/projects/health-data-relay/");
     });
 
     test("intercepts ordinary card clicks but preserves modified link navigation", () => {

@@ -3,7 +3,7 @@
 ## Project context
 
 - This repository contains Ali Sadeghi's personal, interactive portfolio.
-- The application uses React 19, Vite 8, and SCSS and is deployed to GitHub Pages.
+- The application uses React 19, Vite 8, and SCSS and is deployed to Vercel.
 - Read `README.md` for the product structure and `LICENSE` before changing or reusing content.
 - Most portfolio content lives in `src/data`; reusable UI lives in `src/components`.
 - Files in `public` are copied to the production build as-is. Never edit generated files in `dist`.

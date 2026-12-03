@@ -73,7 +73,7 @@ chapters.
 ### Static detail pages (8 tests)
 
 `tests/unit/staticDetails/` protects the 38-card route inventory, retained source
-placeholders, base-path-safe URLs for PR previews, progressive card links,
+placeholders, base-path-safe URLs for explicit non-root builds, progressive card links,
 static HTML structure, omitted technology-tag sections, and indexable metadata.
 
 ### Story Reader behavior (4 tests)
@@ -148,17 +148,19 @@ build (format + lint + unit/component tests + production build)
   |
   +--> e2e (download the build artifact + Playwright)
          |
-         +--> preview (pull requests only)
-         |
          +--> release (main only)
                 |
-                +--> deploy (only when Semantic Release creates a release)
+                +--> Vercel production deploy
+                     (only when Semantic Release creates a release)
+
+Vercel Git integration --> isolated pull-request previews
 ```
 
 The `build` job uploads the production `dist` artifact. The `e2e` job downloads
-and tests that exact artifact. Pull-request previews and releases require both
-jobs to succeed. Deployment keeps the existing release-driven behavior and only
-runs when Semantic Release reports that a new release was created.
+and tests that exact artifact. Vercel's Git integration creates pull-request
+previews independently. Releases require both CI jobs to succeed, and production
+deployment builds the released tag on Vercel only when Semantic Release reports
+that a new release was created.
 
 ## Test design rules
 

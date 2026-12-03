@@ -80,7 +80,7 @@ Vite builds five HTML entry points from `vite.config.js`.
 Static detail sections use the `projects`, `impact`, `stack`, and `career`
 route segments.
 
-GitHub Pages serves the dedicated `404.html` entry for missing routes. If the
+Vercel serves the dedicated `404.html` entry for missing routes. If the
 main entry is loaded on an unsupported path, `src/main.jsx` also falls back to
 the same noindex 404 experience.
 
@@ -148,9 +148,9 @@ routes synchronized.
 - The legacy `#shelf` and `#how-i-built-my-portfolio` forms are normalized.
 - Invalid hashes return to the shelf without creating a second content source.
 
-`VITE_BASE` allows the same routing and asset logic to work in GitHub Pages pull
-request previews such as `/pr-preview/pr-42/`. Production canonical URLs remain
-root-based.
+Production and Vercel preview deployments use a root base. `VITE_BASE` remains
+available for explicit non-root builds so the same routing and asset logic can
+work below a nested path. Production canonical URLs remain root-based.
 
 ## Code and styling organization
 
@@ -182,17 +182,22 @@ npm run build
 `npm run generate:ssg` runs the client build, server build, and prerendering
 without rerunning image optimization.
 
-GitHub Actions uses this delivery path:
+GitHub Actions and Vercel use this delivery path:
 
 ```text
-build -> end-to-end tests -> pull-request preview
-                          -> semantic release -> production deployment
+build -> end-to-end tests -> semantic release -> Vercel production deployment
 ```
 
-The build artifact is uploaded once and reused by end-to-end tests and the
-production deploy job. Pull requests from branches in this repository receive
-base-path-aware previews on `gh-pages`. A push to `main` deploys only when
-Semantic Release creates a new release.
+The GitHub Actions build artifact is uploaded once and reused by end-to-end
+tests. Vercel's Git integration creates isolated pull-request previews. Direct
+Git deployments from `main` are disabled, and the released tag is sent to
+Vercel for a production build only when Semantic Release creates a new release.
+
+`vercel.json` records the production build command, `dist` output directory,
+and release-only `main` deployment rule. The production deploy job reads
+`VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` from GitHub Actions
+repository secrets and registers the deployment against GitHub's `Production`
+environment with `https://ali-sdg.is-a.dev` as its environment URL.
 
 `CHANGELOG.md`, package versions, tags, and GitHub releases are owned by
 Semantic Release and should not be edited manually.

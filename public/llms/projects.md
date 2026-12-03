@@ -4,7 +4,7 @@ These projects follow the portfolio's current Featured Projects collection and o
 
 ## Ali's Portfolio
 
-Interactive, shelf-inspired portfolio for projects, skills, career milestones, impact, and a bilingual 34-slide build journal. Built with React 19, Vite 8, SCSS, Framer Motion, and GitHub Pages. Jun 2026. [Live Portfolio](https://ali-sdg.is-a.dev/) | [Repository](https://github.com/Ali-Sdg90/ali-sdg90.github.io) | [Build summary](/llms/build.md)
+Interactive, shelf-inspired portfolio for projects, skills, career milestones, impact, and a bilingual 34-slide build journal. Built with React 19, Vite 8, SCSS, Framer Motion, and Vercel. Jun 2026. [Live Portfolio](https://ali-sdg.is-a.dev/) | [Repository](https://github.com/Ali-Sdg90/ali-sdg90.github.io) | [Build summary](/llms/build.md)
 
 ## Health Data Relay
 

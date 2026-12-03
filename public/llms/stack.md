@@ -8,5 +8,5 @@ Technologies below are represented in Ali's portfolio, other projects, and profe
 - **Data / Visualization:** Chart.js, ApexCharts, Mapbox GL JS, PapaParse
 - **AI:** Ollama, ComfyUI, Perplexity AI, prompt engineering, LLM integration, local LLM workflows
 - **Motion / Media:** Framer Motion, Sharp, WebP image workflows
-- **Quality / Delivery:** ESLint, Prettier, Husky, GitHub Actions, semantic-release, GitHub Pages
+- **Quality / Delivery:** ESLint, Prettier, Husky, GitHub Actions, semantic-release, Vercel
 - **Platforms / Tools:** Git, GitHub, Azure DevOps, Swagger, Figma

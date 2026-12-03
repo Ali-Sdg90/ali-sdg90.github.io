@@ -6,13 +6,13 @@ becomes the interactive mobile and desktop experiences.
 
 ## What SSG means in this project
 
-The portfolio is hosted as static files on GitHub Pages. There is no Node.js or
+The portfolio is hosted as static files on Vercel. There is no Node.js or
 React server running in production.
 
 React server rendering is used only during the production build. It converts
 the shared React application and portfolio data into HTML files before
 deployment. Those files, styles, scripts, images, and other public assets are
-then served directly by GitHub Pages.
+then served directly by Vercel.
 
 The project combines three rendering models:
 
@@ -316,17 +316,20 @@ and the complete bilingual build story remains readable. Homepage card links
 navigate to the standalone detail pages. This is the progressive-enhancement
 and crawler-accessibility fallback.
 
-## Pull request preview support
+## Base-path and pull-request preview support
 
-Vite reads `VITE_BASE` to support previews deployed below paths such as:
+Vercel creates isolated pull-request previews at their own root URLs, so they
+do not require a base-path override. Vite still reads `VITE_BASE` to support
+explicit non-root builds below paths such as:
 
 ```text
-/pr-preview/pr-42/
+/nested-base/
 ```
 
-Generated assets, portfolio links, and interactive return paths use the preview
-base. Production canonical URLs remain rooted at `https://ali-sdg.is-a.dev/` so
-preview paths are not presented as canonical content.
+Generated assets, portfolio links, and interactive return paths use the
+configured base. Production canonical URLs remain rooted at
+`https://ali-sdg.is-a.dev/`, including in Vercel previews, so preview URLs are
+not presented as canonical content.
 
 ## Adding or changing generated content
 
@@ -395,7 +398,7 @@ The automated suite protects:
 - No-JavaScript Link Hub content
 - All 34 English and Persian build-story chapters in generated HTML
 - Mobile hydration without runtime errors
-- Base-path behavior in pull request previews
+- Base-path behavior in explicit non-root builds
 
 ## Boundaries and limitations
 
