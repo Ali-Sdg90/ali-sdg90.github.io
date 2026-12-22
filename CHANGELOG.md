@@ -1,3 +1,10 @@
+## [1.49.2](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.49.1...v1.49.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* update resume and career details, enhancing descriptions and clarifying roles ([bc75743](https://github.com/Ali-Sdg90/ali-sdg90.github.io/commit/bc75743956fc924a0262c2dc29d7ad85619f72ce))
+
 ## [1.49.1](https://github.com/Ali-Sdg90/ali-sdg90.github.io/compare/v1.49.0...v1.49.1) (2026-12-03)
 
 
