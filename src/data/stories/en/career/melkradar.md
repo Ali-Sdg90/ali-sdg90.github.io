@@ -212,7 +212,7 @@ In total, I was responsible for reviewing the frontend team's pull requests for 
 
 In some months, I received around 45 to 60 pull requests from team members. I had to review the code, the implementation approach, the final output, and how well it matched the design before approving it.
 
-Over time, the company's Front-End Lead handed over the entire pull request review process to me, and I effectively became responsible for reviewing the work of the whole frontend team.
+Over time, the company's Front-End Lead handed over the entire UI review process to me, and I became responsible for reviewing UI implementations across the frontend team.
 
 That responsibility came with its own challenges.
 
