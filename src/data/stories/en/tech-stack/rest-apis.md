@@ -8,7 +8,7 @@ That was where concepts like GET requests, asynchronous operations, waiting for 
 
 I practiced with APIs in a few personal projects after that, but most of my real learning happened while building a large admin panel for Dadeh Pardazi Azmoudeh Karan.
 
-I was suddenly given more than 60 APIs that the entire frontend had to work with.
+Suddenly, I had more than 60 REST API endpoints to integrate into the React frontend.
 
 I ended up working with almost every part of the usual CRUD flow: reading data, creating records, updating them, deleting them, and keeping all of that manageable inside a fairly large application.
 

@@ -1,6 +1,6 @@
 # Impact in Numbers
 
-These figures summarize outcomes from Ali's mentoring, product delivery, workflow automation, code review, and open-source work. They follow the portfolio's current Impact in Numbers data.
+These figures summarize outcomes from Ali's mentoring, product delivery, workflow automation, UI implementation reviews, and open-source work. They follow the portfolio's current Impact in Numbers data.
 
 ## Mentoring and team development
 
@@ -17,5 +17,5 @@ These figures summarize outcomes from Ali's mentoring, product delivery, workflo
 
 ## Engineering contribution
 
-- **376+ internal pull requests reviewed:** Reviewed work across MelkRadar's main frontend projects for implementation quality, standards, and production readiness.
+- **376+ pull requests reviewed:** Reviewed UI implementation across three MelkRadar frontend projects over 1 year and 9 months, checking code structure, SCSS organization, naming conventions, component consistency, and alignment with designs.
 - **603+ commits to open-source repositories:** Contributed to CS Internship projects and other collaborative repositories, including fx-blox and TonRich.

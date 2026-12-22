@@ -295,14 +295,15 @@ export const aboutImpactData = {
     "pull-requests-reviewed": {
         id: "pull-requests-reviewed",
         title: "376+",
-        subtitle: "Pull Requests Reviewed",
+        subtitle: "UI Pull Requests Reviewed",
         summary:
-            "Reviewed pull requests across MelkRadar's main frontend projects to maintain code quality.",
+            "Reviewed UI implementation changes across MelkRadar's main frontend projects, helping maintain consistent markup, styling standards, and design fidelity.",
         featuresTitle: "What I Did",
         features: [
-            "Reviewed pull requests across MelkRadar's three main frontend projects",
-            "Checked code structure, team standards, and how each feature worked",
-            "Explained changes through PR comments, screenshots, and conversations",
+            "Reviewed UI changes across MelkRadar's three frontend projects over 1 year and 9 months",
+            "Checked code structure, SCSS organization, variable definitions",
+            "Compared the finished UI with the designs and checked for consistency across components",
+            "Explained suggested improvements through PR comments, screenshots, and technical discussions",
         ],
         storyTitle: "Story",
         storyEN: impactPullRequestsReviewedStoryEN.trim(),

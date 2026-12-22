@@ -181,7 +181,7 @@ export const aboutTechStackData = {
         features: [
             "Building responsive layouts, interactive interfaces, animations, and polished visual experiences",
             "Organizing complex styles with SCSS nesting, reusable structures, and maintainable styling patterns",
-            "Customizing UI components, maintaining styling standards, and reviewing frontend implementations",
+            "Customizing UI components, maintaining styling standards, and reviewing UI implementations",
         ],
         storyTitle: "Story",
         storyEN: techStackScssStoryEN.trim(),

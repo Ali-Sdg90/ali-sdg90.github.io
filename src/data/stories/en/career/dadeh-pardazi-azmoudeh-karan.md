@@ -34,7 +34,7 @@ This project was going to have a lot of pages, components, and features, so from
 
 For the API requests, for example, I created custom functions and templates for GET, POST, PUT, and DELETE that I could reuse across different parts of the project.
 
-The project had more than 60 APIs for retrieving information, creating new records, updating data, and handling other operations. I received the API documentation through Swagger, tested the requests, and then implemented them in the application.
+The project had more than 60 REST API endpoints for retrieving information, creating new records, updating data, and handling other operations. I received the API documentation through Swagger, tested the requests, and then implemented them in the application.
 
 Along the way, I also learned how to handle credentials in API requests and gained a much better understanding of how the frontend and backend communicate.
 

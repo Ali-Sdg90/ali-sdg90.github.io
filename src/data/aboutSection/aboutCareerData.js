@@ -241,14 +241,15 @@ export const aboutCareerData = {
         year: "Mar 2023 - Feb 2026",
         lightboxImage: csiLogoLarge,
         summary:
-            "From web intern to technical mentor and program contributor, mentoring 25+ interns, redesigning core processes, and building automation tools to make CS Internship more scalable and effective.",
+            "Started as a web development intern and became a technical mentor and core member of the governance team. Helped shape the program's long-term direction, mentored 25+ interns, and built internal tools.",
         featuresTitle: "Focus Areas",
         features: [
             "Mentored 25+ web development interns through technical coaching and progress reviews",
             "Led 30+ technical mentoring sessions and created frontend and Azure DevOps learning resources",
             "Personally onboarded 8 interns into the program and supported their early journey",
-            "Co-designed a multi-stage entry process over 6 months that brought 256 people into its entry group",
-            "Designed and improved internal systems, workflows, roles, and operating processes",
+            "Contributed to program-wide decisions on the governance team and long-term planning with CS 3.0",
+            "Helped redesign the web development track, internal systems, roles, policies, and day-to-day operations",
+            "Co-led the design of a multi-stage admissions and onboarding process with the governance team over six months.",
             "Built 5 internal tools for queue management, club feedback, scheduling, and admin operations",
             "Automated around 70 weekly Azure DevOps tasks, cutting preparation from about 30 minutes to one minute",
         ],
@@ -328,16 +329,16 @@ export const aboutCareerData = {
         year: "Aug 2026 - Oct 2026 · Aug 2023 - Jan 2026",
         lightboxImage: melkRadarLogoLarge,
         summary:
-            "Joined MelkRadar as an intern and grew into a Front-End Technical Lead, helping build products across its ecosystem, guiding the frontend team, and creating internal automation systems used in daily operations.",
+            "Joined MelkRadar as an intern and grew into a Front-End Technical Lead for UI implementation, contributing to products across its ecosystem, guiding developers on UI standards, and building internal automation systems used in daily operations.",
         featuresTitle: "Focus Areas",
         features: [
             "Built production frontend features across 6 products and initiatives in the MelkRadar ecosystem.",
             "Reviewed 376+ pull requests across 3 frontend projects over 1 year and 9 months.",
             "Onboarded 11 frontend developers and transferred the review workflow to a trained teammate.",
             "Researched and integrated Mapbox GL JS through eight focused prototypes.",
-            "Delivered 50+ charts with 20+ reusable templates and design documentation.",
+            "Created 20+ reusable Chart.js templates and plugins for 50+ reporting charts and documented them for the design team.",
             "Built an Android, Node.js, and Telegram automation system that processed 3.5 times the typical monthly request volume in its first month.",
-            "Built an automated Excel-to-PDF generator for the company's monthly reports.",
+            "Built a React-based Excel-to-PDF generator with automated calculations for the company's monthly reports.",
         ],
         galleryColumns: 3,
         galleryImages: [
@@ -376,11 +377,11 @@ export const aboutCareerData = {
         year: "Jul 2024 - Mar 2025",
         lightboxImage: dpaLogoLarge,
         summary:
-            "Built the front end of a large administrative platform from scratch, translating Figma designs into a production-ready React application with Ant Design and 60+ API integrations.",
+            "Built the front end of a large administrative platform from scratch, translating Figma designs into a production-ready React application with Ant Design and integrating 60+ REST API endpoints.",
         featuresTitle: "Focus Areas",
         features: [
             "Built the entire front end of the platform from scratch.",
-            "Integrated 60+ REST APIs documented and tested through Swagger.",
+            "Integrated 60+ REST API endpoints documented and tested through Swagger.",
             "Created reusable components and a maintainable project structure.",
             "Turned Figma designs into a production-ready React application.",
             "Customized Ant Design components extensively with CSS and SCSS.",

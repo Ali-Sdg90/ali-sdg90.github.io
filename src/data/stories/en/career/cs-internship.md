@@ -68,7 +68,7 @@ I'd set a fixed time each week, and interns who needed help could reserve a spot
 
 I was a bit nervous about this responsibility at first, but after a few sessions, I became really comfortable with it.
 
-During my time as a technical mentor, I held more than 30 technical sessions. Some had several interns attending, others had fewer, and they usually lasted around an hour.
+In my time as a technical mentor, I worked with 25+ interns and held more than 30 technical sessions. Some had several interns attending, others had fewer, and they usually lasted around an hour.
 
 I wasn't there to be their teacher. My job wasn't to give them assignments or make sure they were completing their work. I wanted to be someone they could turn to whenever they ran into a problem or needed guidance.
 

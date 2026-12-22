@@ -206,7 +206,7 @@ export const shelfSections = [
             {
                 id: "pull-requests-reviewed",
                 title: "376+",
-                meta: "Internal pull requests reviewed",
+                meta: "pull requests reviewed",
                 icon: FaCodePullRequest,
             },
             {
@@ -290,7 +290,7 @@ export const shelfSections = [
                 id: "melk-radar",
                 title: "MelkRadar",
                 company: "MelkRadar",
-                meta: "Front-End Technical Lead & Internal Tools Developer",
+                meta: "Front-End Tech Lead (UI) & Internal Tools Developer",
                 year: "2023 - 2026",
                 image: melkRadarLogo,
             },

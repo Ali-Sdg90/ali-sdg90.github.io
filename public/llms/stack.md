@@ -1,12 +1,23 @@
 # Technology Stack
 
-Technologies below are represented in Ali's portfolio, other projects, and professional work.
+## Current professional skills
 
-- **Frontend:** React, JavaScript, TypeScript (working knowledge), HTML, CSS, SCSS, Ant Design, TanStack Query, Vite, REST APIs
-- **Mobile:** React Native, Expo, Kotlin, Jetpack Compose, Material 3, Health Connect, WorkManager
-- **Backend / Automation:** Node.js, Express, Telegraf, Firebase, Google Drive API
-- **Data / Visualization:** Chart.js, ApexCharts, Mapbox GL JS, PapaParse
-- **AI:** Ollama, ComfyUI, Perplexity AI, prompt engineering, LLM integration, local LLM workflows
-- **Motion / Media:** Framer Motion, Sharp, WebP image workflows
-- **Quality / Delivery:** ESLint, Prettier, Husky, GitHub Actions, semantic-release, Vercel
-- **Platforms / Tools:** Git, GitHub, Azure DevOps, Swagger, Figma
+- **Frontend:** JavaScript, React, TypeScript (working knowledge), HTML, CSS/SCSS, Ant Design, Redux Toolkit, TanStack Query, Vite
+- **Backend & Automation:** Node.js, REST APIs, Firebase, Telegram bots, workflow automation
+- **AI Integration:** Ollama, ComfyUI, LLM integration
+- **Tools & Delivery:** Git/GitHub, Azure DevOps, GitHub Actions, CI/CD, Figma
+
+## Additional experience
+
+- **SettleItGPT:** React Native and Expo for the iOS app
+- **MelkRadar:** Chart.js for reporting templates and plugins, Mapbox GL JS for interactive maps
+- **Spot Taste Tracker:** ApexCharts for data visualization
+
+## Technologies used in individual projects
+
+- **Ali's Portfolio:** Framer Motion, Sharp, WebP image workflows, Vitest, React Testing Library, Playwright, ESLint, Prettier, Husky, semantic-release, Vercel
+- **Health Data Relay:** Kotlin, Jetpack Compose, Material 3, Health Connect, WorkManager, Google Drive API
+- **CS Club Bot and CS Queue Bot:** Express and Telegraf, with Perplexity AI in CS Club Bot
+- **Fabrexa AI:** Telegraf, prompt engineering, and local LLM workflows
+- **Spot Taste Tracker:** PapaParse for CSV parsing
+- **Dadeh Pardazi Azmoudeh Karan:** Swagger for REST API documentation and testing
